@@ -1,0 +1,23 @@
+# Publishes to PyPI via trusted publishing (OIDC) when a GitHub release is
+# published. One-time setup required on PyPI: add this repository as a
+# trusted publisher for the "pcc-verify" project
+# (https://docs.pypi.org/trusted-publishers/).
+name: Release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Build
+        run: uv build
+      - name: Publish to PyPI
+        run: uv publish --trusted-publishing always

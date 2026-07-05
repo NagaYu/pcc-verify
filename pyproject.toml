@@ -1,0 +1,84 @@
+[project]
+name = "pcc-verify"
+version = "0.1.0"
+description = "Verify your own Apple Intelligence requests against Apple's Private Cloud Compute transparency log"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "NagaYu" }]
+requires-python = ">=3.10"
+dependencies = [
+    "cryptography>=42",
+]
+keywords = [
+    "privacy",
+    "apple-intelligence",
+    "private-cloud-compute",
+    "transparency",
+    "verification",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Security :: Cryptography",
+]
+
+[project.urls]
+Repository = "https://github.com/NagaYu/pcc-verify"
+Issues = "https://github.com/NagaYu/pcc-verify/issues"
+Changelog = "https://github.com/NagaYu/pcc-verify/blob/main/CHANGELOG.md"
+
+[project.scripts]
+pcc-verify = "pcc_verify.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11",
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pcc_verify"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "S",   # flake8-bandit
+    "RUF", # ruff-specific
+]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"] # assert is fine in tests
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not network'"
+markers = [
+    "network: tests that talk to Apple's live transparency-log endpoints (deselected by default; run with -m network)",
+]

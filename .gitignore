@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# OS
+.DS_Store
+
+# Apple-licensed material must never enter this repository (see LICENSE note).
+# Keep any local copies of apple/security-pcc or its fixtures out of the tree.
+security-pcc/
+Apple_Intelligence_Report*.json
