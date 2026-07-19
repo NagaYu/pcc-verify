@@ -130,9 +130,8 @@ Guide](https://security.apple.com/documentation/private-cloud-compute/) in
 the source.
 
 This project is MIT-licensed, standalone, and contains **no code from
-`apple/security-pcc`** (whose restrictive license prohibits reuse — see the
-note in [LICENSE](LICENSE) and the rules in
-[CONTRIBUTING.md](CONTRIBUTING.md)).
+`apple/security-pcc`** (whose restrictive license prohibits reuse — see
+[NOTICE](NOTICE) and the rules in [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## Related
 
